@@ -1,6 +1,6 @@
-# 🏗 Local Omnichain Asset Bridge with Governance Recovery System
+# Local Omnichain Asset Bridge with Governance Recovery System
 
-## 📌 Project Overview
+## Project Overview
 
 This project implements a **two-chain local asset bridge** with a **Node.js relayer** and a **cross-chain governance emergency recovery system**.
 
@@ -19,21 +19,21 @@ The entire system runs locally using two independent blockchain nodes.
 
 ---
 
-# 🧱 System Architecture
+# System Architecture
 
-## 🔵 Chain A (Settlement Chain)
+## Chain A (Settlement Chain)
 
 - VaultToken (ERC20)
 - BridgeLock (Locks & Unlocks tokens)
 - GovernanceEmergency (Pauses bridge)
 
-## 🟢 Chain B (Execution Chain)
+## Chain B (Execution Chain)
 
 - WrappedVaultToken (Mintable ERC20)
 - BridgeMint (Mint & Burn logic)
 - GovernanceVoting (Cross-chain governance)
 
-## 🔁 Relayer (Off-chain Service)
+## Relayer (Off-chain Service)
 
 - Listens to events from both chains
 - Waits for block confirmations
@@ -44,42 +44,43 @@ The entire system runs locally using two independent blockchain nodes.
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
-omnichain-bridge/
-│
-├── contracts/
-│ ├── VaultToken.sol
-│ ├── BridgeLock.sol
-│ ├── GovernanceEmergency.sol
-│ ├── WrappedVaultToken.sol
-│ ├── BridgeMint.sol
-│ └── GovernanceVoting.sol
-│
-├── scripts/
-│ ├── deployChainA.js
-│ └── deployChainB.js
-│
-├── tests/
-│ ├── lock-mint.test.js
-│ ├── burn-unlock.test.js
-│ ├── replay-protection.test.js
-│ ├── governance.test.js
-│ └── relayer-recovery.test.js
-│
-├── relayer/
-│ ├── index.js
-│ ├── db.js
-│ ├── Dockerfile
-│ └── package.json
-│
-├── docker-compose.yml
-├── .env.example
-└── README.md
+    omnichain-bridge/
+    │
+    ├── contracts/
+    │   ├── VaultToken.sol
+    │   ├── BridgeLock.sol
+    │   ├── GovernanceEmergency.sol
+    │   ├── WrappedVaultToken.sol
+    │   ├── BridgeMint.sol
+    │   └── GovernanceVoting.sol
+    │
+    ├── scripts/
+    │   ├── deployChainA.js
+    │   └── deployChainB.js
+    │
+    ├── tests/
+    │   ├── lock-mint.test.js
+    │   ├── burn-unlock.test.js
+    │   ├── replay-protection.test.js
+    │   ├── governance.test.js
+    │   └── relayer-recovery.test.js
+    │
+    ├── relayer/
+    │   ├── index.js
+    │   ├── db.js
+    │   ├── Dockerfile
+    │   └── package.json
+    │
+    ├── docker-compose.yml
+    ├── .env.example
+    └── README.md
+
 
 ---
 
-# ⚙️ Prerequisites
+# Prerequisites
 
 - Docker Desktop
 - Node.js (for local development)
@@ -88,7 +89,7 @@ omnichain-bridge/
 
 ---
 
-# 🚀 Running the Entire System
+# Running the Entire System
 
 ## 1️⃣ Clone Repository
 
@@ -111,7 +112,7 @@ This will start:
 
 ---
 
-# 🔐 Environment Variables
+# Environment Variables
 
 Example .env.example:
 
@@ -123,7 +124,7 @@ DB_PATH=./data/bridge.db
 
 ---
 
-# 🔵 Chain A Contracts
+# Chain A Contracts
 
 ## VaultToken.sol
 
@@ -150,7 +151,7 @@ Features:
 
 ---
 
-# 🟢 Chain B Contracts
+# Chain B Contracts
 
 ## WrappedVaultToken.sol
 
@@ -178,7 +179,7 @@ Features:
 
 ---
 
-# 🔁 Relayer Responsibilities
+# Relayer Responsibilities
 
 - Listen for Locked events on Chain A
 - Listen for Burned events on Chain B
@@ -191,9 +192,9 @@ Features:
 
 ---
 
-# 🔄 Bridge Flow
+# Bridge Flow
 
-## 🔐 Lock → Mint Flow
+## Lock → Mint Flow
 
 1. User approves VaultToken
 2. User calls lock()
@@ -204,7 +205,7 @@ Features:
 
 ---
 
-## 🔥 Burn → Unlock Flow
+## Burn → Unlock Flow
 
 1. User calls burn()
 2. Burned event emitted
@@ -214,7 +215,7 @@ Features:
 
 ---
 
-# ⚖ Supply Invariant
+# Supply Invariant
 
 The system guarantees:
 
@@ -226,7 +227,7 @@ This ensures supply consistency across chains.
 
 ---
 
-# 🛡 Replay Protection
+# Replay Protection
 
 Both BridgeLock and BridgeMint use:
 
@@ -239,7 +240,7 @@ If a nonce is reused:
 
 ---
 
-# 🏛 Cross-Chain Governance
+# Cross-Chain Governance
 
 1. Proposal created on Chain B
 2. Token holders vote
@@ -251,7 +252,7 @@ If a nonce is reused:
 
 ---
 
-# 💥 Relayer Crash Recovery
+# Relayer Crash Recovery
 
 1. Stop relayer container
 2. Perform lock() while relayer offline
@@ -264,7 +265,7 @@ SQLite ensures atomic state persistence.
 
 ---
 
-# 🧪 Tests Included
+# Tests Included
 
 - Lock → Mint integration
 - Burn → Unlock integration
@@ -279,7 +280,7 @@ npx hardhat test
 
 ---
 
-# 🐳 Docker Services
+# Docker Services
 
 ## chain-a
 
@@ -301,7 +302,7 @@ npx hardhat test
 
 ---
 
-# 🔒 Security Considerations
+# Security Considerations
 
 - Role-based access control
 - Idempotent contract design
@@ -309,30 +310,5 @@ npx hardhat test
 - Confirmation depth for reorg safety
 - Persistent relayer state
 - Emergency pause mechanism
-
----
-
-# 🎯 Core Requirements Completed
-
-- Two independent local chains
-- Dockerized environment
-- Confirmation delay logic
-- Replay protection
-- Crash recovery
-- Governance emergency system
-- Persistent relayer storage
-- End-to-end bridge flow
-- Supply invariant enforcement
-
----
-
-# 📈 Future Improvements
-
-- Multi-relayer redundancy
-- Signature-based message verification
-- Light-client verification
-- Web dashboard
-- Multi-chain support
-- Monitoring & alerting system
 
 ---
